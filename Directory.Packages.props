@@ -22,7 +22,7 @@
     <PackageVersion Include="StackExchange.Redis" Version="2.8.31" />
 
     <!-- 消息 -->
-    <PackageVersion Include="RabbitMQ.Client" Version="6.8.1" />
+    <PackageVersion Include="RabbitMQ.Client" Version="7.3.1" />
 
     <!-- 弹性 -->
     <PackageVersion Include="Polly.Core" Version="8.7.0" />
