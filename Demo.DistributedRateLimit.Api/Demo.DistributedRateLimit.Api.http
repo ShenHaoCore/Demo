@@ -1,0 +1,17 @@
+@Demo.DistributedRateLimit.Api_HostAddress = http://localhost:5127
+
+### 健康检查（不受限）
+GET {{Demo.DistributedRateLimit.Api_HostAddress}}/health
+Accept: application/json
+
+### 按用户 ID 取令牌（桶容量 10、每秒补 5 枚；连打 11 次后第 11 次 429）
+GET {{Demo.DistributedRateLimit.Api_HostAddress}}/api/rate-limit/token?userId=alice
+Accept: application/json
+
+### 换一个用户，独立配额（分区键互不影响）
+GET {{Demo.DistributedRateLimit.Api_HostAddress}}/api/rate-limit/token?userId=bob
+Accept: application/json
+
+### 不带 userId 时按远端 IP 分区
+GET {{Demo.DistributedRateLimit.Api_HostAddress}}/api/rate-limit/token
+Accept: application/json
