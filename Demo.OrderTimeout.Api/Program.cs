@@ -45,7 +45,7 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-    app.MapScalarApiReference(options => options.WithDarkMode(false));
+    app.MapScalarApiReference();
 }
 
 app.MapControllers();
