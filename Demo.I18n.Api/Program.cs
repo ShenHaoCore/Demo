@@ -33,7 +33,7 @@ app.UseRequestLocalization();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-    app.MapScalarApiReference(options => options.WithDarkMode(false));
+    app.MapScalarApiReference();
 }
 
 app.MapControllers();

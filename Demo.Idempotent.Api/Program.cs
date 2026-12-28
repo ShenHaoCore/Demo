@@ -30,7 +30,7 @@ using (var scope = app.Services.CreateScope())
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-    app.MapScalarApiReference(options => options.WithDarkMode(false));
+    app.MapScalarApiReference();
 }
 
 app.MapControllers();

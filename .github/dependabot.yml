@@ -13,6 +13,10 @@ updates:
         update-types:
           - minor
           - patch
+    # RabbitMQ.Client 7.x 移除了 IModel / EventingBasicConsumer 等同步 API，升级需代码迁移，主版本暂不自动升
+    ignore:
+      - dependency-name: "RabbitMQ.Client"
+        update-types: ["version-update:semver-major"]
 
   # GitHub Actions 版本
   - package-ecosystem: github-actions
